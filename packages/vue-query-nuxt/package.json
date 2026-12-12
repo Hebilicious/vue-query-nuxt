@@ -60,7 +60,7 @@
   },
   "dependencies": {
     "@nuxt/kit": "^3.11.2",
-    "defu": "^6.1.4",
+    "defu": "^6.1.7",
     "esbuild": "^0.20.2",
     "magicast": "^0.3.4"
   },
