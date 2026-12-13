@@ -1,0 +1,7 @@
+{
+  "summary": "Allow opted-in Vue Query errors to survive Nuxt hydration.",
+  "kind": "fix",
+  "changes": {
+    "vue-query-nuxt": "patch"
+  }
+}
