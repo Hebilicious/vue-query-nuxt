@@ -1,5 +1,0 @@
-{
-  "summary": "Support a custom Vue Query config path and discover configs in Nuxt’s source directory.",
-  "kind": "improvement",
-  "changes": { "vue-query-nuxt": "minor" }
-}

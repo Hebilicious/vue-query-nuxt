@@ -1,8 +1,0 @@
-{
-  "summary": "Support current Nuxt 3 and 4 with the updated module build and test toolchain.",
-  "details": "The module uses the new Nuxt module build and Kazix for release notes and versioning.",
-  "kind": "improvement",
-  "changes": {
-    "vue-query-nuxt": "minor"
-  }
-}
