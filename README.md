@@ -33,9 +33,9 @@ npm install @hebilicious/vue-query-nuxt "@tanstack/vue-query@^5.4.3"
 
 See the [Vue Query v5 guide](https://tanstack.com/query/v5/docs/framework/vue/quick-start).
 
-### 2. Add the modules to your Nuxt modules
+### 2. Register the module
 
-In `nuxt.config.ts` :
+In `nuxt.config.ts`
 
 ```ts
 export default defineNuxtConfig({
@@ -43,9 +43,7 @@ export default defineNuxtConfig({
 })
 ```
 
-### 3. Use right away
-
-In a vue component :
+### 3. Fetch data in a Vue component
 
 ```html
 <script setup lang="ts">
@@ -55,15 +53,16 @@ const queryClient = useQueryClient()
 // Query
 const { isLoading, isError, data, suspense, error } = useQuery({
   queryKey: ['todos'],
-  queryFn: () => $fetch("/api/todos"), // Use $fetch with your api routes to get typesafety 
+  queryFn: () => $fetch("/api/todos"),
 })
 
-//Suspense
+// Wait for the query during server rendering.
 onServerPrefetch(suspense)
 
 // Mutation
 const { mutate } = useMutation({
-  mutationFn: (newTodo) => $fetch("/api/todos", { method: "POST", body: newTodo })
+  mutationFn: (newTodo: { id: number, title: string }) =>
+    $fetch("/api/todos", { method: "POST", body: newTodo }),
   onSuccess: () => {
     // Invalidate and refetch
     queryClient.invalidateQueries({ queryKey: ['todos'] })
@@ -80,8 +79,7 @@ function onButtonClick() {
 
 <template>
   <span v-if="isLoading">Loading...</span>
-  <span v-else-if="isError">Error: {{ error.message }}</span>
-  <!-- We can assume by this point that `isSuccess === true` -->
+  <span v-else-if="isError">Error: {{ error?.message }}</span>
   <ul v-else>
     <li v-for="todo in data" :key="todo.id">{{ todo.title }}</li>
   </ul>
@@ -89,12 +87,41 @@ function onButtonClick() {
 </template>
 ```
 
+#### Wait for data during page navigation
+
+`onServerPrefetch(suspense)` waits during SSR only. To keep the previous page
+visible until an enabled query settles, replace that line with `await suspense()`
+at the end of the page’s `<script setup>`. This also waits during SSR.
+Place `<NuxtLoadingIndicator />` alongside `<NuxtPage />` in the app template
+for navigation progress. Fast or cached queries may finish before it appears.
+Background refetches use the query’s `isFetching` state.
+
+#### Fetch data in route middleware
+
+Capture the client and request fetcher **before the first await**, including
+before any asynchronous authentication checks. Use `fetchQuery` for a one-off
+request. A page can reuse the result with the same query key.
+
+```ts
+export default defineNuxtRouteMiddleware(async () => {
+  const client = useQueryClient()
+  const requestFetch = useRequestFetch()
+  await client.fetchQuery({
+    queryKey: ["profile"],
+    queryFn: () => requestFetch("/api/profile"),
+  })
+})
+```
+
+If you limit auto-imports, include `useQueryClient` or import it from
+`@tanstack/vue-query`. Keep reactive `useQuery` calls in component setup.
+
 ### 4. Advanced configuration
 
 You can specify the options under the vueQuery key in your nuxt.config.ts file.
 Everything is typed.
 
-In `nuxt.config.ts` :
+In `nuxt.config.ts`
 
 ```ts
 export default defineNuxtConfig({
@@ -123,22 +150,14 @@ Nuxt’s `srcDir` (typically `app/` on Nuxt 4). To choose a different file, set
 `vueQuery: { configPath: "config/queries.ts" }` in your Nuxt config. An explicit
 path is absolute or relative to the project root and must exist.
 
-In `vue-query.config.ts` :
+For example, provide the module’s client as `useNuxtApp().$queryClient`
+from `vue-query.config.ts`.
 
 ```ts
-import { library } from "@example/libray"
-
-export default defineVueQueryPluginHook(({ queryClient, nuxt }) => {
-  console.log(queryClient, nuxt) // You can access the queryClient here
-  return {
-    pluginReturn: { provide: { library, test: console } }, // nuxt plugin return value
-    vueQueryPluginOptions: { queryClient } // You can pass dynamic options
-  }
-})
+export default defineVueQueryPluginHook(({ queryClient }) => ({
+  pluginReturn: { provide: { queryClient } },
+}))
 ```
-
-This hook will be run within the nuxt plugin installed by the module, so you can use it to `provide` something or replace the vue query options.
-This can be useful if you need to run custom logic when the `queryClient` is being installed.
 
 ### Retain failed queries during hydration
 

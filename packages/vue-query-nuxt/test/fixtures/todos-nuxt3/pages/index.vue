@@ -4,12 +4,12 @@ const { data, suspense } = useQuery({
   queryFn: () => $fetch("/api/todos")
 })
 
-onServerPrefetch(async () => {
-  await suspense()
-})
+const profile = useQueryClient().getQueryData<{ name: string }>(["profile"])
+await suspense()
 </script>
 
 <template>
+  <p>{{ profile?.name }}</p>
   <p>{{ $configSource }}</p>
   <pre>
     {{ data }}
