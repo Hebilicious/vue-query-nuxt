@@ -1,0 +1,5 @@
+{
+  "summary": "Respect explicit auto-import lists, including an empty list, without appending default composables.",
+  "kind": "fix",
+  "changes": { "vue-query-nuxt": "patch" }
+}

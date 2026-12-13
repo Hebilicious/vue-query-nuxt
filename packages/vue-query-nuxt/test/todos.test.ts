@@ -1,5 +1,7 @@
+import { readFileSync } from "node:fs"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
+import type { ModuleOptions } from "../src/runtime/utils"
 import ts from "typescript"
 import { describe, expect, it } from "vite-plus/test"
 import { $fetch, setup, useTestContext } from "@nuxt/test-utils/e2e"
@@ -28,6 +30,16 @@ describe("Vue Query on Nuxt 4", async () => {
     if (!source) throw new Error("Expected the Vue Query config in the TypeScript program")
 
     expect(program.getSemanticDiagnostics(source)).toEqual([])
+  })
+
+  it("imports only the selected composables", () => {
+    const nuxt = useTestContext().nuxt
+    if (!nuxt) throw new Error("Expected the Nuxt fixture to be loaded")
+    const selected: ModuleOptions["autoImports"] = ["useQuery"]
+    expect(nuxt.options.runtimeConfig.public.vueQuery.autoImports).toEqual(selected)
+    const imports = readFileSync(join(nuxt.options.buildDir, "imports.d.ts"), "utf8")
+    expect(imports).toMatch(/\buseQuery\b/)
+    expect(imports).not.toMatch(/\buseMutation\b/)
   })
 
   it("renders the todos", async () => {

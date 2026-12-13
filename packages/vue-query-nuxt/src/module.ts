@@ -15,7 +15,8 @@ export default defineNuxtModule<ModuleOptions>({
       nuxt: "^3.11.2 || ^4.0.0"
     }
   },
-  defaults,
+  // Nuxt concatenates array defaults. Apply this one only when omitted.
+  defaults: { ...defaults, autoImports: undefined },
   async setup(userOptions, nuxt) {
     const logger = useLogger(NAME)
     const { resolve } = createResolver(import.meta.url)
@@ -23,6 +24,7 @@ export default defineNuxtModule<ModuleOptions>({
     logger.info(`Adding ${NAME} module...`)
 
     // 1. Set up runtime configuration
+    userOptions.autoImports ??= defaults.autoImports
     const { configPath, ...runtimeOptions } = userOptions
     nuxt.options.runtimeConfig.public[configKey] = defu(nuxt.options.runtimeConfig.public[configKey], runtimeOptions, {})
 
