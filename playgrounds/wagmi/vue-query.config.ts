@@ -20,7 +20,6 @@ export default defineVueQueryPluginHook(({ nuxt }) => {
     originalUnmount()
   }
   return {
-    pluginReturn: { provide: { wagmi: _config } },
-    vueQueryPluginOptions: { queryClient: wagmiConfig.queryClient }
+    pluginReturn: { provide: { wagmi: _config } }
   }
 })
