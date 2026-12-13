@@ -10,27 +10,28 @@
 [npm-downloads-src]: https://img.shields.io/npm/dm/@hebilicious/vue-query-nuxt
 [npm-downloads-href]: https://npmjs.com/package/@hebilicious/vue-query-nuxt
 
-🚀 Welcome to __Vue Query Nuxt__!  
+Vue Query Nuxt sets up TanStack Vue Query with composable auto-imports and server-to-client cache hydration.
 
-This Nuxt Module automatically installs and configure Vue Query for your Nuxt application.
-It has 0 config out-of-the box and extremely lightweight.
+## Compatibility
 
-## Features
+| Module version | Nuxt | TanStack Vue Query |
+| --- | --- | --- |
+| `0.4.0` | `^3.11.2` or `^4.0.0` | `^5.4.3` |
+| `0.3.0` | `^3.8.0` | `^5.4.3` |
 
-- 0 config out-of-the box
-- All configurations options available
-- Auto Imports for Vue Query composables
+`^5.4.3` means Vue Query 5.4.3 or newer within v5. Use a Node.js version
+supported by your Nuxt version. Module `0.4.0` requires Node.js
+`^20.19.0 || >=22.12.0`.
 
-Refer to the [Vue Query documentation](https://tanstack.com/query/latest/docs/vue/quick-start) for more information about Vue Query.
+## How to use
 
-## 📦 How to use
-
-### 1. Use npm, pnpm or yarn to install the dependencies.
+### 1. Install the module and its Vue Query peer
 
 ```bash
-npx nuxi@latest module add vue-query
-npm i @tanstack/vue-query
+npm install @hebilicious/vue-query-nuxt "@tanstack/vue-query@^5.4.3"
 ```
+
+See the [Vue Query v5 guide](https://tanstack.com/query/v5/docs/framework/vue/quick-start).
 
 ### 2. Add the modules to your Nuxt modules
 
@@ -140,12 +141,10 @@ This can be useful if you need to run custom logic when the `queryClient` is bei
 
 Contributions, issues and feature requests are welcome!
 
-1. Fork this repo
+Install the pinned tools with `proto install`, then run `pnpm install`. Run
+`moon run vue-query-nuxt:build` before using a workspace playground, or
+`moon run app:verify` to lint, type-check, build, and test against Nuxt 3 and 4.
 
-2. Install `node` and `pnpm` _Use `corepack enable && corepack prepare pnpm@latest --activate` to install pnpm easily_
-
-3. Use `pnpm i` at the mono-repo root.
-
-4. Make modifications and follow conventional commits.
-
-5. Open a PR 🚀🚀🚀
+Add a release note with `kazix note add`. Kazix opens the release PR from
+`main` and creates the version tag after that PR merges. The tag triggers
+the npm publish workflow through Trusted Publishing.

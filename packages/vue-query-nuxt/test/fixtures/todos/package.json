@@ -3,7 +3,8 @@
   "private": true,
   "dependencies": {
     "@hebilicious/vue-query-nuxt": "workspace:*",
-    "@tanstack/vue-query": "latest",
-    "nuxt": "^3.8.2"
+    "@tanstack/vue-query": "catalog:nuxt-module",
+    "nuxt": "catalog:nuxt-module",
+    "vue": "catalog:nuxt-module"
   }
 }

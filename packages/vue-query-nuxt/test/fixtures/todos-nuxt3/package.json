@@ -1,0 +1,10 @@
+{
+  "name": "nuxt3-fixture",
+  "private": true,
+  "dependencies": {
+    "@hebilicious/vue-query-nuxt": "workspace:*",
+    "@tanstack/vue-query": "catalog:nuxt-module",
+    "nuxt": "3.21.11",
+    "vue": "catalog:nuxt-module"
+  }
+}
