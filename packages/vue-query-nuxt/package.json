@@ -39,7 +39,7 @@
     "require.d.cts"
   ],
   "peerDependencies": {
-    "@tanstack/vue-query": "^5.108.7",
+    "@tanstack/vue-query": "^5.4.3",
     "nuxt": "^3.11.2 || ^4.0.0"
   },
   "dependencies": {
