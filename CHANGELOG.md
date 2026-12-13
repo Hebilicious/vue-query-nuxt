@@ -5,7 +5,21 @@
 
 * update plugin init ([#55](https://github.com/Hebilicious/vue-query-nuxt/issues/55)) ([773728f](https://github.com/Hebilicious/vue-query-nuxt/commit/773728fc728ab1b6d932d3292d9d0295628452e5))
 
+## 0.4.0 (2026-12-13)
 
+### Improvements
+
+- Support a custom Vue Query config path and discover configs in Nuxt’s source directory.
+
+- Support current Nuxt 3 and 4 with the updated module build and test toolchain.
+
+  The module uses the new Nuxt module build and Kazix for release notes and versioning.
+
+### Fixes
+
+- Allow opted-in Vue Query errors to survive Nuxt hydration.
+- Include the root Vue Query config in Nuxt’s app TypeScript project.
+- Respect explicit auto-import lists, including an empty list, without appending default composables.
 
 ## [0.2.1](https://github.com/Hebilicious/vue-query-nuxt/compare/v0.2.0...v0.2.1) (2023-09-19)
 
@@ -72,6 +86,3 @@
 ### Features
 
 * implement vue-query module ([1b049a2](https://github.com/Hebilicious/vue-query-nuxt/commit/1b049a2e709523a9f7f178d4fc468238b650f254))
-
-
-
