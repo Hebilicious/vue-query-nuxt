@@ -373,10 +373,10 @@ importers:
         version: 3.21.11(@oxc-project/types@0.162.0)(@types/node@26.6.12)(@vue/compiler-sfc@3.5.47)(acorn@8.19.2)(bare-buffer@3.7.4)(cac@6.7.14)(confbox@0.3.2)(db0@0.3.4)(dotenv@17.4.2)(esbuild@0.28.2)(giget@3.3.2)(idb-keyval@6.3.0)(lightningcss@1.33.0)(magicast@0.5.5)(oxlint@1.97.0(vite-plus@1.10.0(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(@vitest/browser-preview@5.1.2)(@vitest/ui@5.1.2)(@volar/typescript@2.4.33(typescript@6.0.3))(@vue/language-core@3.4.1)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(typescript@6.0.3)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vitest@5.1.2)(vue-tsc@3.4.1(typescript@6.0.3))(yaml@2.9.1)))(rolldown@1.5.0)(rollup-plugin-visualizer@7.3.0(rolldown@1.5.0)(rollup@4.70.2))(rollup@4.70.2)(srvx@1.0.10)(supports-color@10.2.2)(terser@5.51.4)(typescript@6.0.3)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vue-tsc@3.4.1(typescript@6.0.3))(yaml@2.9.1)
       use-wagmi:
         specifier: ^0.4.10
-        version: 0.4.10(db0@0.3.4)(react@18.3.1)(supports-color@10.2.2)(typescript@6.0.3)(viem@1.21.4(typescript@6.0.3)(zod@3.25.76))(vue@3.5.47(typescript@6.0.3))(zod@3.25.76)
+        version: 0.4.10(db0@0.3.4)(react@18.3.1)(supports-color@10.2.2)(typescript@6.0.3)(viem@2.58.13(typescript@6.0.3)(zod@3.25.76))(vue@3.5.47(typescript@6.0.3))(zod@3.25.76)
       viem:
-        specifier: ^1.21.4
-        version: 1.21.4(typescript@6.0.3)(zod@3.25.76)
+        specifier: ^2.58.10
+        version: 2.58.13(typescript@6.0.3)(zod@3.25.76)
 
 packages:
 
@@ -15749,7 +15749,7 @@ snapshots:
     optionalDependencies:
       typescript: 6.0.3
 
-  '@wagmi/connectors@3.1.11(db0@0.3.4)(react@18.3.1)(supports-color@10.2.2)(typescript@6.0.3)(viem@1.21.4(typescript@6.0.3)(zod@3.25.76))(zod@3.25.76)':
+  '@wagmi/connectors@3.1.11(db0@0.3.4)(react@18.3.1)(supports-color@10.2.2)(typescript@6.0.3)(viem@2.58.13(typescript@6.0.3)(zod@3.25.76))(zod@3.25.76)':
     dependencies:
       '@coinbase/wallet-sdk': 3.9.3(supports-color@10.2.2)
       '@safe-global/safe-apps-provider': 0.18.6(typescript@6.0.3)(zod@3.25.76)
@@ -15760,7 +15760,7 @@ snapshots:
       '@walletconnect/utils': 2.11.0(db0@0.3.4)
       abitype: 0.8.7(typescript@6.0.3)(zod@3.25.76)
       eventemitter3: 4.0.7
-      viem: 1.21.4(typescript@6.0.3)(zod@3.25.76)
+      viem: 2.58.13(typescript@6.0.3)(zod@3.25.76)
     optionalDependencies:
       typescript: 6.0.3
     transitivePeerDependencies:
@@ -15794,12 +15794,12 @@ snapshots:
       - utf-8-validate
       - zod
 
-  '@wagmi/core@1.4.13(db0@0.3.4)(react@18.3.1)(supports-color@10.2.2)(typescript@6.0.3)(viem@1.21.4(typescript@6.0.3)(zod@3.25.76))(zod@3.25.76)':
+  '@wagmi/core@1.4.13(db0@0.3.4)(react@18.3.1)(supports-color@10.2.2)(typescript@6.0.3)(viem@2.58.13(typescript@6.0.3)(zod@3.25.76))(zod@3.25.76)':
     dependencies:
-      '@wagmi/connectors': 3.1.11(db0@0.3.4)(react@18.3.1)(supports-color@10.2.2)(typescript@6.0.3)(viem@1.21.4(typescript@6.0.3)(zod@3.25.76))(zod@3.25.76)
+      '@wagmi/connectors': 3.1.11(db0@0.3.4)(react@18.3.1)(supports-color@10.2.2)(typescript@6.0.3)(viem@2.58.13(typescript@6.0.3)(zod@3.25.76))(zod@3.25.76)
       abitype: 0.8.7(typescript@6.0.3)(zod@3.25.76)
       eventemitter3: 4.0.7
-      viem: 1.21.4(typescript@6.0.3)(zod@3.25.76)
+      viem: 2.58.13(typescript@6.0.3)(zod@3.25.76)
       zustand: 4.5.7(react@18.3.1)
     optionalDependencies:
       typescript: 6.0.3
@@ -23543,17 +23543,17 @@ snapshots:
     dependencies:
       react: 18.3.1
 
-  use-wagmi@0.4.10(db0@0.3.4)(react@18.3.1)(supports-color@10.2.2)(typescript@6.0.3)(viem@1.21.4(typescript@6.0.3)(zod@3.25.76))(vue@3.5.47(typescript@6.0.3))(zod@3.25.76):
+  use-wagmi@0.4.10(db0@0.3.4)(react@18.3.1)(supports-color@10.2.2)(typescript@6.0.3)(viem@2.58.13(typescript@6.0.3)(zod@3.25.76))(vue@3.5.47(typescript@6.0.3))(zod@3.25.76):
     dependencies:
       '@tanstack/query-persist-client-core': 4.44.0
       '@tanstack/query-sync-storage-persister': 4.44.0
       '@tanstack/vue-query': 4.44.0(vue@3.5.47(typescript@6.0.3))
       '@wagmi/chains': 1.8.0(typescript@6.0.3)
-      '@wagmi/connectors': 3.1.11(db0@0.3.4)(react@18.3.1)(supports-color@10.2.2)(typescript@6.0.3)(viem@1.21.4(typescript@6.0.3)(zod@3.25.76))(zod@3.25.76)
-      '@wagmi/core': 1.4.13(db0@0.3.4)(react@18.3.1)(supports-color@10.2.2)(typescript@6.0.3)(viem@1.21.4(typescript@6.0.3)(zod@3.25.76))(zod@3.25.76)
+      '@wagmi/connectors': 3.1.11(db0@0.3.4)(react@18.3.1)(supports-color@10.2.2)(typescript@6.0.3)(viem@2.58.13(typescript@6.0.3)(zod@3.25.76))(zod@3.25.76)
+      '@wagmi/core': 1.4.13(db0@0.3.4)(react@18.3.1)(supports-color@10.2.2)(typescript@6.0.3)(viem@2.58.13(typescript@6.0.3)(zod@3.25.76))(zod@3.25.76)
       abitype: 0.8.7(typescript@6.0.3)(zod@3.25.76)
       eventemitter3: 4.0.7
-      viem: 1.21.4(typescript@6.0.3)(zod@3.25.76)
+      viem: 2.58.13(typescript@6.0.3)(zod@3.25.76)
       vue: 3.5.47(typescript@6.0.3)
       vue-demi: 0.14.10(vue@3.5.47(typescript@6.0.3))
     optionalDependencies:
