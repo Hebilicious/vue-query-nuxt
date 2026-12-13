@@ -36,5 +36,8 @@ describe("Vue Query on Nuxt 4", async () => {
     expect(html).toContain("Hello")
     expect(html).toContain("World")
     expect(html).toContain("Configured through the plugin hook")
+    const payload = html.match(/<script\b[^>]*data-nuxt-data[^>]*>(.*?)<\/script>/s)?.[1]
+    expect(payload).toContain("Query access denied")
+    expect(payload).toContain("failureReason")
   })
 })

@@ -137,6 +137,26 @@ export default defineVueQueryPluginHook(({ queryClient, nuxt }) => {
 This hook will be run within the nuxt plugin installed by the module, so you can use it to `provide` something or replace the vue query options.
 This can be useful if you need to run custom logic when the `queryClient` is being installed.
 
+### Retain failed queries during hydration
+
+Vue Query dehydrates successful queries by default. To retain a failed query
+during hydration, opt that query into dehydration in `vue-query.config.ts`:
+
+```ts
+export default defineVueQueryPluginHook(() => ({
+  pluginReturn: undefined,
+  dehydrateOptions: {
+    shouldDehydrateQuery: (query) =>
+      query.state.status === "success" ||
+      (query.state.status === "error" && query.queryKey[0] === "profile"),
+  },
+}))
+```
+
+Set `retryOnMount: false` on that query if the client should keep the error on
+mount. The hook also accepts Vue Query's `hydrateOptions` for client hydration.
+Selected errors send their name, message, and HTTP status fields to the browser.
+
 ## 📦 Contributing
 
 Contributions, issues and feature requests are welcome!
