@@ -6,14 +6,21 @@ it("round-trips opted-in query errors without mutating the server cache", async 
   const queryKey = ["failed"]
   const server = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: Infinity } } })
   const error = Object.assign(new Error("Query failed"), { statusCode: 403, statusMessage: "Forbidden" })
-  await server.prefetchQuery({ queryKey, queryFn: async () => { throw error } })
+  await server.prefetchQuery({
+    queryKey,
+    queryFn: async () => {
+      throw error
+    },
+  })
 
   expect(dehydrateForPayload(server).queries).toEqual([])
   const payload = dehydrateForPayload(server, { shouldDehydrateQuery: () => true })
   expect(server.getQueryState(queryKey)?.error).toBe(error)
 
   const client = new QueryClient()
-  hydrateFromPayload(client, structuredClone(payload), { defaultOptions: { queries: { retry: false, gcTime: Infinity } } })
+  hydrateFromPayload(client, structuredClone(payload), {
+    defaultOptions: { queries: { retry: false, gcTime: Infinity } },
+  })
 
   const state = client.getQueryState(queryKey)
   expect(state?.status).toBe("error")

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const { data, suspense } = useQuery({
   queryKey: ["todos"],
-  queryFn: () => $fetch("/api/todos")
+  queryFn: () => $fetch("/api/todos"),
 })
 
 const profile = useQueryClient().getQueryData<{ name: string }>(["profile"])

@@ -1,5 +1,13 @@
 {
   "extends": [
     "github>Hebilicious/renovate-config"
+  ],
+  "packageRules": [
+    {
+      "matchDepTypes": [
+        "peerDependencies"
+      ],
+      "rangeStrategy": "widen"
+    }
   ]
 }

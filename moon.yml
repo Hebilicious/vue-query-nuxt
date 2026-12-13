@@ -5,6 +5,19 @@ tasks:
   verify:
     command: noop
     deps:
+      - app:format-check
       - vue-query-nuxt:lint
       - vue-query-nuxt:typecheck
       - vue-query-nuxt:test
+
+  format:
+    command: oxfmt
+    args: ["--write", "*.config.ts", "packages/vue-query-nuxt/src", "packages/vue-query-nuxt/scripts", "packages/vue-query-nuxt/test", "packages/vue-query-nuxt/*.config.ts"]
+    options:
+      cache: false
+
+  format-check:
+    command: oxfmt
+    args: ["--check", "*.config.ts", "packages/vue-query-nuxt/src", "packages/vue-query-nuxt/scripts", "packages/vue-query-nuxt/test", "packages/vue-query-nuxt/*.config.ts"]
+    options:
+      cache: false

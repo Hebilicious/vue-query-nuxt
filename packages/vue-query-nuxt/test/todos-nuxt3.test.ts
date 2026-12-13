@@ -4,7 +4,7 @@ import { $fetch, setup, useTestContext } from "@nuxt/test-utils/e2e"
 
 describe("Vue Query on Nuxt 3", async () => {
   await setup({
-    rootDir: fileURLToPath(new URL("./fixtures/todos-nuxt3", import.meta.url))
+    rootDir: fileURLToPath(new URL("./fixtures/todos-nuxt3", import.meta.url)),
   })
 
   it("shares middleware data with the page and waits for the page query", async () => {

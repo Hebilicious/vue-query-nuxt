@@ -1,4 +1,4 @@
-import { defineConfig } from "vite-plus/test/config";
+import { defineConfig } from "vite-plus/test/config"
 
 /** The module's evidence: each test boots a real Nuxt app from test/fixtures. Nothing retries. */
 export default defineConfig({
@@ -8,4 +8,4 @@ export default defineConfig({
     include: ["test/**/*.test.ts"],
     retry: 0,
   },
-});
+})

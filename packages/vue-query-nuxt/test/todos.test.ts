@@ -10,7 +10,7 @@ const rootDir = fileURLToPath(new URL("./fixtures/todos", import.meta.url))
 
 describe("Vue Query on Nuxt 4", async () => {
   await setup({
-    rootDir
+    rootDir,
   })
 
   it("typechecks the root Vue Query config in Nuxt's app project", () => {
