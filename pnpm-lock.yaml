@@ -235,10 +235,10 @@ importers:
   docs:
     devDependencies:
       '@nuxt-themes/docus':
-        specifier: ^1.15.0
+        specifier: ^1.15.1
         version: 1.15.1(db0@0.3.4)(idb-keyval@6.3.0)(magicast@0.5.5)(nuxt@4.7.1(8114644c1e27e43b7697ca32cf16fbf0))(postcss@8.5.35)(qrcode@1.5.4)(srvx@1.0.10)(supports-color@10.2.2)(vue-tsc@3.4.1(typescript@6.0.3))(vue@3.5.47(typescript@5.9.3))
       nuxt:
-        specifier: ^4.0.0
+        specifier: ^4.7.1
         version: 4.7.1(8114644c1e27e43b7697ca32cf16fbf0)
 
   packages/vue-query-nuxt:
@@ -332,17 +332,17 @@ importers:
         specifier: workspace:*
         version: link:../../packages/vue-query-nuxt
       '@tanstack/vue-query':
-        specifier: ^5.31.0
+        specifier: ^5.108.7
         version: 5.108.7(vue@3.5.47(typescript@4.8.4))
       '@wundergraph/vue-query':
-        specifier: ^0.2.32
+        specifier: ^0.2.33
         version: 0.2.33(@tanstack/vue-query@5.108.7(vue@3.5.47(typescript@4.8.4)))(@wundergraph/sdk@0.184.2(supports-color@10.2.2))(vue@3.5.47(typescript@4.8.4))
     devDependencies:
       '@nuxt/devtools':
-        specifier: ^3.0.0
+        specifier: ^3.4.4
         version: 3.4.4(@nuxt/schema@4.7.1)(confbox@0.3.2)(db0@0.3.4)(dotenv@17.4.2)(giget@3.3.2)(idb-keyval@6.3.0)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.143.0)(rolldown@1.5.0)(unplugin@3.7.0(esbuild@0.28.2)(rolldown@1.5.0)(rollup@4.70.2)(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(vite@8.4.2(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vue@3.5.47(typescript@4.8.4))
       nuxt:
-        specifier: ^4.0.0
+        specifier: ^4.7.1
         version: 4.7.1(49122dc6116288f176c614fe92ea346b)
 
   playgrounds/simple:
@@ -351,10 +351,10 @@ importers:
         specifier: workspace:*
         version: link:../../packages/vue-query-nuxt
       '@tanstack/vue-query':
-        specifier: ^5.31.0
+        specifier: ^5.108.7
         version: 5.108.7(vue@3.5.47(typescript@6.0.3))
       nuxt:
-        specifier: ^4.0.0
+        specifier: ^4.7.1
         version: 4.7.1(90625272217b9cb7cbd43520e739656f)
 
   playgrounds/wagmi:
@@ -363,13 +363,13 @@ importers:
         specifier: workspace:*
         version: link:../../packages/vue-query-nuxt
       '@tanstack/vue-query':
-        specifier: 5.31.0
-        version: 5.31.0(vue@3.5.47(typescript@6.0.3))
+        specifier: 5.108.7
+        version: 5.108.7(vue@3.5.47(typescript@6.0.3))
       '@use-wagmi/nuxt':
         specifier: ^1.1.8
         version: 1.1.8(magicast@0.5.5)
       nuxt:
-        specifier: ^4.0.0
+        specifier: ^4.7.1
         version: 4.7.1(90625272217b9cb7cbd43520e739656f)
       use-wagmi:
         specifier: ^0.4.10
@@ -3271,9 +3271,6 @@ packages:
   '@tanstack/query-core@5.108.7':
     resolution: {integrity: sha512-xtKF9iDnfshAv9PCytGLAjt7CmZASPhDLa+7CacrrvvAo4ZEMyIlYxM0hcXHsWjoMzbLuPlqcgungQibpaDsyA==}
 
-  '@tanstack/query-core@5.31.0':
-    resolution: {integrity: sha512-r1V6RXB1LUGoEp7HGHVK4Tl59kOvAfwI9/kNNwPsb6cR5oHgfn1683sQnoH/3xEDUKOen3fEO90EnGE+OjRw5A==}
-
   '@tanstack/query-persist-client-core@4.44.0':
     resolution: {integrity: sha512-SW2gsKDR4IGnOBP04QsyMkmSuGrB1DCngwOEJnUiGMjTVZrkFjmUrkdeYn39eXFaaCgPJnvRc+WysiSGwW1y1g==}
 
@@ -3291,15 +3288,6 @@ packages:
 
   '@tanstack/vue-query@5.108.7':
     resolution: {integrity: sha512-5rqKPeullGYAz4K/tqDDFvvZz3pSVGvk84G+c+cgAZ5zsaqZC98vuJ0pN4+klqxF3bJ1qHmBve2FpiPOM+ZChw==}
-    peerDependencies:
-      '@vue/composition-api': ^1.1.2
-      vue: ^2.6.0 || ^3.3.0
-    peerDependenciesMeta:
-      '@vue/composition-api':
-        optional: true
-
-  '@tanstack/vue-query@5.31.0':
-    resolution: {integrity: sha512-/aS0DaxgI2axtNeItVPnUyYdw4Y14eMNqnMBOF6mN7h4MWY498uor3eul/EMSvL1loy3dmANLx7yl9sdnoS9ZA==}
     peerDependencies:
       '@vue/composition-api': ^1.1.2
       vue: ^2.6.0 || ^3.3.0
@@ -13954,8 +13942,6 @@ snapshots:
 
   '@tanstack/query-core@5.108.7': {}
 
-  '@tanstack/query-core@5.31.0': {}
-
   '@tanstack/query-persist-client-core@4.44.0':
     dependencies:
       '@tanstack/query-core': 4.44.0
@@ -13984,14 +13970,6 @@ snapshots:
     dependencies:
       '@tanstack/match-sorter-utils': 9.2.6
       '@tanstack/query-core': 5.108.7
-      '@vue/devtools-api': 6.6.4
-      vue: 3.5.47(typescript@6.0.3)
-      vue-demi: 0.14.10(vue@3.5.47(typescript@6.0.3))
-
-  '@tanstack/vue-query@5.31.0(vue@3.5.47(typescript@6.0.3))':
-    dependencies:
-      '@tanstack/match-sorter-utils': 8.19.4
-      '@tanstack/query-core': 5.31.0
       '@vue/devtools-api': 6.6.4
       vue: 3.5.47(typescript@6.0.3)
       vue-demi: 0.14.10(vue@3.5.47(typescript@6.0.3))
