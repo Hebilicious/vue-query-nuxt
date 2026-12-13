@@ -10,6 +10,8 @@ describe("Vue Query on Nuxt 3", async () => {
   it("renders the todos", async () => {
     expect(useTestContext().nuxt?._version).toMatch(/^3\./)
     const html = await $fetch<string>("/")
+    expect(html).toContain("Custom query config")
+    expect(html).not.toContain("config/queries.ts")
     expect(html).toContain("Hello")
     expect(html).toContain("World")
   })

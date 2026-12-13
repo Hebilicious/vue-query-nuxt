@@ -10,6 +10,7 @@ onServerPrefetch(async () => {
 </script>
 
 <template>
+  <p>{{ $configSource }}</p>
   <pre>
     {{ data }}
   </pre>
