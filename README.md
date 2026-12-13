@@ -118,7 +118,10 @@ export default defineNuxtConfig({
 })
 ```
 
-If you need to modify the plugin that installs vue query, you can create a `vue-query.config.ts` file at the root of your project.
+The module looks for `vue-query.config.ts` in the project root first, then in
+Nuxt’s `srcDir` (typically `app/` on Nuxt 4). To choose a different file, set
+`vueQuery: { configPath: "config/queries.ts" }` in your Nuxt config. An explicit
+path is absolute or relative to the project root and must exist.
 
 In `vue-query.config.ts` :
 
