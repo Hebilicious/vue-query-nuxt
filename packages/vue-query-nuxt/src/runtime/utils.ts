@@ -11,10 +11,10 @@ const composables = [
   "useMutation",
   "useIsFetching",
   "useIsMutating",
-  "useQueryClient"
+  "useQueryClient",
 ] as const
 
-type VueQueryComposables = typeof composables[number][] | false
+type VueQueryComposables = (typeof composables)[number][] | false
 export interface ModuleOptions {
   /** Absolute path or path relative to the Nuxt project root. */
   configPath?: string
@@ -28,9 +28,9 @@ export const defaults: ModuleOptions = {
   stateKey: NAME,
   autoImports: [...composables],
   queryClientOptions: {
-    defaultOptions: { queries: { staleTime: 5000 } }
+    defaultOptions: { queries: { staleTime: 5000 } },
   },
-  vueQueryPluginOptions: {}
+  vueQueryPluginOptions: {},
 }
 export function getVueQueryOptions(config: RuntimeConfig) {
   return config.public[configKey] as ModuleOptions

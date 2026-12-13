@@ -1,6 +1,14 @@
-import { resolve as resolvePath } from 'node:path'
+import { resolve as resolvePath } from "node:path"
 import { existsSync } from "node:fs"
-import { addImports, addPlugin, addTemplate, addTypeTemplate, createResolver, defineNuxtModule, useLogger } from "@nuxt/kit"
+import {
+  addImports,
+  addPlugin,
+  addTemplate,
+  addTypeTemplate,
+  createResolver,
+  defineNuxtModule,
+  useLogger,
+} from "@nuxt/kit"
 import { defu } from "defu"
 import { generateCode, loadFile } from "magicast"
 import { transform } from "esbuild"
@@ -12,8 +20,8 @@ export default defineNuxtModule<ModuleOptions>({
     name: NAME,
     configKey,
     compatibility: {
-      nuxt: "^3.11.2 || ^4.0.0"
-    }
+      nuxt: "^3.11.2 || ^4.0.0",
+    },
   },
   // Nuxt concatenates array defaults. Apply this one only when omitted.
   defaults: { ...defaults, autoImports: undefined },
@@ -26,22 +34,28 @@ export default defineNuxtModule<ModuleOptions>({
     // 1. Set up runtime configuration
     userOptions.autoImports ??= defaults.autoImports
     const { configPath, ...runtimeOptions } = userOptions
-    nuxt.options.runtimeConfig.public[configKey] = defu(nuxt.options.runtimeConfig.public[configKey], runtimeOptions, {})
+    nuxt.options.runtimeConfig.public[configKey] = defu(
+      nuxt.options.runtimeConfig.public[configKey],
+      runtimeOptions,
+      {},
+    )
 
     // 2. Add plugin
     addPlugin(resolve("./runtime/plugin"))
 
     // 3. Add composable
-    addImports([{ name: "defineVueQueryPluginHook", from: resolve("./runtime/composables/defineVueQueryPluginHook") }])
+    addImports([
+      { name: "defineVueQueryPluginHook", from: resolve("./runtime/composables/defineVueQueryPluginHook") },
+    ])
 
     const filename = "internal.vue-query-plugin-hook.mjs"
     const { rootDir, srcDir } = nuxt.options
     const candidates = configPath
       ? [resolvePath(rootDir, configPath)]
-      : [...new Set([rootDir, srcDir].map(dir => resolvePath(dir, "vue-query.config.ts")))]
+      : [...new Set([rootDir, srcDir].map((dir) => resolvePath(dir, "vue-query.config.ts")))]
     // Nuxt restarts on changes, including the addition of a higher-priority config.
     nuxt.options.watch.push(...candidates)
-    const configFile = candidates.find(path => existsSync(path))
+    const configFile = candidates.find((path) => existsSync(path))
     if (configPath && !configFile) throw new Error(`Vue Query config not found at ${configPath}`)
 
     // The root config uses app auto-imports even when Nuxt's srcDir is app/.
@@ -65,13 +79,12 @@ export default defineNuxtModule<ModuleOptions>({
             const { code } = generateCode(file) // We extract it with magicast...
             const shaked = await transform(code, { treeShaking: true, loader: "ts" }) // ...we clean it with esbuild.
             return shaked.code
-          }
-          else {
+          } else {
             logger.error(`${configFile} does not export a plugin hook.`)
           }
         }
         return "export function pluginHook() { return { pluginReturn: null, vueQueryPluginOptions: null}}"
-      }
+      },
     })
 
     // 4. Augment NuxtApp with the pluginHook return type (for provide)
@@ -88,13 +101,13 @@ export default defineNuxtModule<ModuleOptions>({
       declare module '#app' {
         interface NuxtApp extends AddDollarPrefix<PluginHookResult> {}
       }
-      export { }`
+      export { }`,
     })
 
     // 6. Auto Imports tanstack composables
     if (userOptions.autoImports && userOptions.autoImports.length > 0)
-      addImports(userOptions.autoImports.map(name => ({ name, from: "@tanstack/vue-query" })))
+      addImports(userOptions.autoImports.map((name) => ({ name, from: "@tanstack/vue-query" })))
 
     logger.success(`Added ${NAME} module successfully.`)
-  }
+  },
 })

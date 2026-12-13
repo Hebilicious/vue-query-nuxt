@@ -18,7 +18,8 @@ type QueryPayload = Omit<DehydratedState, "queries"> & { queries: PayloadQuery[]
 function encodeError(error: Error): PayloadError {
   const result: PayloadError = { name: error.name, message: error.message }
   if ("statusCode" in error && typeof error.statusCode === "number") result.statusCode = error.statusCode
-  if ("statusMessage" in error && typeof error.statusMessage === "string") result.statusMessage = error.statusMessage
+  if ("statusMessage" in error && typeof error.statusMessage === "string")
+    result.statusMessage = error.statusMessage
   return result
 }
 
@@ -50,19 +51,23 @@ export function dehydrateForPayload(client: QueryClient, options?: DehydrateOpti
 }
 
 export function hydrateFromPayload(client: QueryClient, payload: QueryPayload, options?: HydrateOptions) {
-  hydrate(client, {
-    ...payload,
-    queries: payload.queries.map(({ error, failureReason, ...query }) => {
-      if (!error && !failureReason) return query
+  hydrate(
+    client,
+    {
+      ...payload,
+      queries: payload.queries.map(({ error, failureReason, ...query }) => {
+        if (!error && !failureReason) return query
 
-      return {
-        ...query,
-        state: {
-          ...query.state,
-          error: error ? decodeError(error) : query.state.error,
-          fetchFailureReason: failureReason ? decodeError(failureReason) : query.state.fetchFailureReason,
-        },
-      }
-    }),
-  }, options)
+        return {
+          ...query,
+          state: {
+            ...query.state,
+            error: error ? decodeError(error) : query.state.error,
+            fetchFailureReason: failureReason ? decodeError(failureReason) : query.state.fetchFailureReason,
+          },
+        }
+      }),
+    },
+    options,
+  )
 }

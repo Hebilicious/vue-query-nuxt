@@ -10,7 +10,12 @@ export default defineNuxtPlugin((nuxt) => {
   const queryClient = new QueryClient(queryClientOptions)
 
   // The plugin hook is replaced by the user provided vue-query.config.ts and allow advanced modifications
-  const { pluginReturn, vueQueryPluginOptions: hookOptions, dehydrateOptions, hydrateOptions } = pluginHook({ queryClient, nuxt })
+  const {
+    pluginReturn,
+    vueQueryPluginOptions: hookOptions,
+    dehydrateOptions,
+    hydrateOptions,
+  } = pluginHook({ queryClient, nuxt })
 
   nuxt.vueApp.use(VueQueryPlugin, { queryClient, ...vueQueryPluginOptions, ...hookOptions })
 
@@ -20,7 +25,8 @@ export default defineNuxtPlugin((nuxt) => {
     })
   }
 
-  if (import.meta.client && vueQueryState.value) hydrateFromPayload(queryClient, vueQueryState.value, hydrateOptions)
+  if (import.meta.client && vueQueryState.value)
+    hydrateFromPayload(queryClient, vueQueryState.value, hydrateOptions)
 
   return pluginReturn
 })

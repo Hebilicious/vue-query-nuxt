@@ -3,7 +3,7 @@ const requestFetch = useRequestFetch()
 const { $vueQueryFixture } = useNuxtApp()
 const { data, suspense } = useQuery({
   queryKey: ["todos"],
-  queryFn: () => $fetch("/api/todos")
+  queryFn: () => $fetch("/api/todos"),
 })
 
 const failed = useQuery({
