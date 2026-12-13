@@ -32,14 +32,20 @@ export default defineNuxtModule<ModuleOptions>({
     addImports([{ name: "defineVueQueryPluginHook", from: resolve("./runtime/composables/defineVueQueryPluginHook") }])
 
     const filename = "internal.vue-query-plugin-hook.mjs"
+    const configFile = resolve(nuxt.options.rootDir, "vue-query.config.ts")
+
+    // The root config uses app auto-imports even when Nuxt's srcDir is app/.
+    nuxt.hook("prepare:types", ({ tsConfig }) => {
+      tsConfig.include ??= []
+      tsConfig.include.push(configFile)
+    })
 
     // 4. Write pluginHook() to .nuxt
     addTemplate({
       filename,
       write: true,
       getContents: async () => {
-        if (existsSync(resolve(nuxt.options.rootDir, "vue-query.config.ts"))) {
-          const configFile = resolve(nuxt.options.rootDir, "vue-query.config.ts")
+        if (existsSync(configFile)) {
           const file = await loadFile(configFile)
           if (file.exports.pluginHook || file.exports.default) {
             logger.success("Found vue-query.config.ts file")

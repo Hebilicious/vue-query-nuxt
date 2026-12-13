@@ -1,0 +1,7 @@
+{
+  "summary": "Include the root Vue Query config in Nuxt’s app TypeScript project.",
+  "kind": "fix",
+  "changes": {
+    "vue-query-nuxt": "patch"
+  }
+}
