@@ -2,7 +2,7 @@ import type { DehydratedState } from "@tanstack/vue-query"
 import { QueryClient, VueQueryPlugin, dehydrate, hydrate } from "@tanstack/vue-query"
 import { getVueQueryOptions } from "./utils"
 import { pluginHook } from "#build/internal.vue-query-plugin-hook"
-import { defineNuxtPlugin, useRuntimeConfig, useState } from "#imports"
+import { defineNuxtPlugin, useRuntimeConfig, useState } from "#app"
 
 export default defineNuxtPlugin((nuxt) => {
   const { stateKey, queryClientOptions, vueQueryPluginOptions } = getVueQueryOptions(useRuntimeConfig())
@@ -20,7 +20,7 @@ export default defineNuxtPlugin((nuxt) => {
     })
   }
 
-  if (import.meta.client) hydrate(queryClient, vueQueryState.value)
+  if (import.meta.client && vueQueryState.value) hydrate(queryClient, vueQueryState.value)
 
   return pluginReturn
 })

@@ -1,0 +1,11 @@
+javascript:
+  dedupeOnLockfileChange: false
+  inferTasksFromScripts: false
+  packageManager: pnpm
+  syncProjectWorkspaceDependencies: false
+
+node: {}
+pnpm: {}
+
+proto:
+  version: "0.65.0"

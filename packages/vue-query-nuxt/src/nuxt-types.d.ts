@@ -1,8 +1,8 @@
-import { NAME, type VueQueryOptions, configKey, defaults } from "./runtime/utils"
+import type { ModuleOptions } from "./runtime/utils.ts"
 
 declare module "@nuxt/schema" {
   interface PublicRuntimeConfig {
-    vueQuery: VueQueryOptions
+    vueQuery: ModuleOptions
   }
 }
 

@@ -1,18 +1,18 @@
-import { relative, resolve } from 'node:path'
+import { relative, resolve as resolvePath } from 'node:path'
 import { existsSync } from "node:fs"
 import { addImports, addPlugin, addTemplate, addTypeTemplate, createResolver, defineNuxtModule, updateTemplates, useLogger } from "@nuxt/kit"
 import { defu } from "defu"
 import { generateCode, loadFile } from "magicast"
 import { transform } from "esbuild"
-import type { ModuleOptions } from "./runtime/utils"
-import { NAME, configKey, defaults } from "./runtime/utils"
+import type { ModuleOptions } from "./runtime/utils.ts"
+import { NAME, configKey, defaults } from "./runtime/utils.ts"
 
 export default defineNuxtModule<ModuleOptions>({
   meta: {
     name: NAME,
     configKey,
     compatibility: {
-      nuxt: ">=3"
+      nuxt: "^3.11.2 || ^4.0.0"
     }
   },
   defaults,
@@ -79,7 +79,7 @@ export default defineNuxtModule<ModuleOptions>({
 
     // 5. Auto - reload the config
     nuxt.hook("builder:watch", async (event, path) => {
-      path = relative(nuxt.options.srcDir, resolve(nuxt.options.srcDir, path))
+      path = relative(nuxt.options.srcDir, resolvePath(nuxt.options.srcDir, path))
       if (path.includes("vue-query.config.ts")) {
         logger.info(`[vue-query] config changed '@${event}'`, path)
         updateTemplates({ filter: t => t.filename === filename })

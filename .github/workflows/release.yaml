@@ -1,40 +1,35 @@
-name: Release
+name: Publish to npm
 
 on:
   push:
-    tags:
-      - "v*"
+    tags: ["v*"]
 
 permissions:
-  id-token: write
-  contents: write
+  contents: read
+
+concurrency:
+  group: npm-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
-  release:
+  publish:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: moonrepo/setup-toolchain@966619d7b96f9e64b8b672ae3e1f70dc3aeb6dfc # v0.6.5
         with:
-          fetch-depth: 0
-
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: latest
-
-      - run: bun x changelogithub
-        continue-on-error: false
-        env:
-          GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
-
-      - name: Install
-        run: bun install
-
-      - name: Build
-        run: bun run build
-
-      - name: Publish to NPM
-        run: bun run publish:ci
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.NPM_TOKEN}}
-          NPM_TOKEN: ${{secrets.NPM_TOKEN}}
-          NPM_CONFIG_PROVENANCE: true
+          auto-install: true
+      - name: Verify release tag
+        run: |
+          version=$(node -p "require('./packages/vue-query-nuxt/package.json').version")
+          test "$GITHUB_REF_NAME" = "v$version"
+      - run: pnpm install --frozen-lockfile
+      - run: moon run app:verify
+      - name: Pack and publish with npm trusted publishing
+        working-directory: packages/vue-query-nuxt
+        run: |
+          pnpm pack --out "$RUNNER_TEMP/package.tgz"
+          npm publish "$RUNNER_TEMP/package.tgz" --access public --provenance

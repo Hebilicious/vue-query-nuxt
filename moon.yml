@@ -1,0 +1,10 @@
+language: typescript
+layer: automation
+
+tasks:
+  verify:
+    command: noop
+    deps:
+      - vue-query-nuxt:lint
+      - vue-query-nuxt:typecheck
+      - vue-query-nuxt:test

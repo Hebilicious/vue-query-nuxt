@@ -1,0 +1,19 @@
+amends "package://pkg.pkl-lang.org/github.com/Hebilicious/kazix/kazix@0.4.0#/Kazix.pkl"
+
+packages {
+  ["vue-query-nuxt"] = (module.npmPackage("packages/vue-query-nuxt")) {
+    displayName = "@hebilicious/vue-query-nuxt"
+    changelog = "CHANGELOG.md"
+    paths = new Listing { "**" }
+  }
+}
+
+release {
+  mode = "deterministic"
+  tag = "v{version}"
+}
+
+app {
+  webhookReleasePr = true
+  oidcToken = false
+}

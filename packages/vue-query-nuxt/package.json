@@ -20,51 +20,53 @@
   ],
   "exports": {
     ".": {
-      "require": {
-        "types": "./dist/module.d.cts",
-        "default": "./dist/module.cjs"
-      },
       "import": {
-        "types": "./dist/module.d.mts",
+        "types": "./dist/types.d.mts",
         "default": "./dist/module.mjs"
       },
-      "types": "./dist/module.d.ts",
-      "default": "./dist/module.mjs"
+      "require": {
+        "types": "./require.d.cts",
+        "default": "./require.cjs"
+      }
     },
     "./*": "./*"
   },
-  "main": "./dist/module.cjs",
-  "module": "./dist/module.mjs",
-  "types": "./dist/types.d.ts",
+  "main": "./dist/module.mjs",
+  "types": "./dist/types.d.mts",
   "files": [
     "dist",
-    "*.d.ts",
-    "*.d.cts",
-    "*.d.mts",
-    "*.cjs",
-    "*.mjs"
+    "require.cjs",
+    "require.d.cts"
   ],
-  "scripts": {
-    "readme": "bun scripts/readme.ts",
-    "prebuild": "bun postinstall",
-    "postinstall": "nuxi prepare",
-    "postbuild": "bun readme",
-    "build:stub": "nuxt-build-module --stub",
-    "build:module": "nuxt-build-module",
-    "build": "rimraf dist && bun build:module",
-    "dev": "nuxi dev"
-  },
   "peerDependencies": {
     "@tanstack/vue-query": "^5.31.0",
-    "nuxt": "^3.11.2"
+    "nuxt": "^3.11.2 || ^4.0.0"
   },
   "dependencies": {
-    "@nuxt/kit": "^3.11.2",
-    "defu": "^6.1.4",
-    "esbuild": "^0.20.2",
-    "magicast": "^0.3.4"
+    "@nuxt/kit": "^4.7.1",
+    "@nuxt/schema": "^4.7.1",
+    "defu": "^6.1.7",
+    "esbuild": "^0.28.2",
+    "magicast": "^0.5.5"
   },
   "devDependencies": {
-    "@nuxt/module-builder": "^0.5.5"
+    "@nuxt/module-builder": "catalog:nuxt-module",
+    "@nuxt/test-utils": "catalog:nuxt-module",
+    "@tanstack/vue-query": "catalog:nuxt-module",
+    "@types/node": "catalog:nuxt-module",
+    "nuxt": "catalog:nuxt-module",
+    "tsdown": "catalog:nuxt-module",
+    "typescript": "catalog:nuxt-module",
+    "vite": "catalog:nuxt-module",
+    "vite-plus": "catalog:nuxt-module",
+    "vitest": "catalog:nuxt-module",
+    "vue": "catalog:nuxt-module",
+    "vue-tsc": "catalog:nuxt-module"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
   }
 }

@@ -140,12 +140,10 @@ This can be useful if you need to run custom logic when the `queryClient` is bei
 
 Contributions, issues and feature requests are welcome!
 
-1. Fork this repo
+Install the pinned tools with `proto install`, then run `pnpm install`. Run
+`moon run vue-query-nuxt:build` before using a workspace playground, or
+`moon run app:verify` to lint, type-check, build, and test against Nuxt 3 and 4.
 
-2. Install `node` and `pnpm` _Use `corepack enable && corepack prepare pnpm@latest --activate` to install pnpm easily_
-
-3. Use `pnpm i` at the mono-repo root.
-
-4. Make modifications and follow conventional commits.
-
-5. Open a PR 🚀🚀🚀
+Add a release note with `kazix note add`. Kazix opens the release PR from
+`main` and creates the version tag after that PR merges. The tag triggers
+the npm publish workflow through Trusted Publishing.
