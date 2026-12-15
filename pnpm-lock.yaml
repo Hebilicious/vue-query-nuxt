@@ -381,7 +381,7 @@ importers:
         specifier: ^0.4.10
         version: 0.4.10(db0@0.3.4)(react@18.3.1)(supports-color@10.2.2)(typescript@6.0.3)(viem@2.58.13(typescript@6.0.3)(zod@3.25.76))(vue@3.5.47(typescript@6.0.3))(zod@3.25.76)
       viem:
-        specifier: ^2.58.10
+        specifier: ^2.58.13
         version: 2.58.13(typescript@6.0.3)(zod@3.25.76)
 
 packages:
