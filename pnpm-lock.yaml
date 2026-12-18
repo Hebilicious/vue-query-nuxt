@@ -372,8 +372,8 @@ importers:
         specifier: 5.108.7
         version: 5.108.7(vue@3.5.47(typescript@6.0.3))
       '@use-wagmi/nuxt':
-        specifier: ^1.1.8
-        version: 1.1.8(magicast@0.5.5)
+        specifier: ^2.2.0
+        version: 2.2.0(magicast@0.5.5)
       nuxt:
         specifier: ^4.7.1
         version: 4.7.1(4f62e41347ea786db03964fea6a1f350)
@@ -3743,8 +3743,8 @@ packages:
   '@unocss/reset@0.50.8':
     resolution: {integrity: sha512-2WoM6O9VyuHDPAnvCXr7LBJQ8ZRHDnuQAFsL1dWXp561Iq2l9whdNtPuMcozLGJGUUrFfVBXIrHY4sfxxScgWg==}
 
-  '@use-wagmi/nuxt@1.1.8':
-    resolution: {integrity: sha512-V6MG6icKIwNfFCTS51Z8iXwSUFYJE57a5XiDo98OTtbBNje+6KcxezFGCo5CU4JF11VLDtpmMLEq55pfJX+0zw==}
+  '@use-wagmi/nuxt@2.2.0':
+    resolution: {integrity: sha512-+OxVhtLXfCP2zzTlpSMZ+eeKzyvr01DGNvsgn7m5/hZVQVSMmEJq4/8iCGAS2mlM62CVqst95c8k20W0Qek2FQ==}
     deprecated: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
 
   '@vercel/nft@1.11.22':
@@ -15059,7 +15059,7 @@ snapshots:
 
   '@unocss/reset@0.50.8': {}
 
-  '@use-wagmi/nuxt@1.1.8(magicast@0.5.5)':
+  '@use-wagmi/nuxt@2.2.0(magicast@0.5.5)':
     dependencies:
       '@nuxt/kit': 3.21.11(magicast@0.5.5)
       local-pkg: 0.4.3
