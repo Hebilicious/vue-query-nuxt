@@ -12,7 +12,7 @@
     "@tanstack/vue-query": "5.108.7",
     "@use-wagmi/nuxt": "^1.1.8",
     "nuxt": "^4.7.1",
-    "use-wagmi": "^0.4.10",
+    "use-wagmi": "^1.5.0",
     "viem": "^2.58.13"
   }
 }
