@@ -15,3 +15,5 @@ Install the pinned toolchain with `proto install`, then run `pnpm install --froz
 ## Releases
 
 For a package change, run `kazix note add` and select `vue-query-nuxt`. Inspect the result with `kazix check` and `kazix release plan`. Kazix maintains the release PR against main. Merging it creates a version tag. The publish workflow checks the tag against the package version, verifies the workspace and publishes a pnpm tarball through npm Trusted Publishing. Confirm the tag workflow and npm version before announcing a release.
+
+For maintenance, issue triage, PRs, modernization and releases, read the [Nestor skill](.agents/skills/nestor/SKILL.md).
