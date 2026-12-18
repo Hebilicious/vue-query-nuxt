@@ -28,7 +28,6 @@ allowBuilds:
   "@wundergraph/wunderctl": false
   es5-ext: false
   esbuild: true
-  keccak: false
   protobufjs: false
   vue-demi: true
 
