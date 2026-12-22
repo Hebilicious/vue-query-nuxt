@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "@hebilicious/vue-query-nuxt": "workspace:*",
-    "@tanstack/vue-query": "^5.108.7",
+    "@tanstack/vue-query": "^5.108.9",
     "@wundergraph/vue-query": "^0.2.33"
   },
   "devDependencies": {
