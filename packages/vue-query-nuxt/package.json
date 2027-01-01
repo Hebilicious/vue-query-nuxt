@@ -47,7 +47,7 @@
     "@nuxt/schema": "^4.7.1",
     "defu": "^6.1.7",
     "esbuild": "^0.28.2",
-    "magicast": "^0.5.5"
+    "magicast": "^0.6.1"
   },
   "devDependencies": {
     "@nuxt/module-builder": "catalog:nuxt-module",
